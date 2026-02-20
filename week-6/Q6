@@ -1,0 +1,15 @@
+// Leetcode 2673
+//https://leetcode.com/problems/make-costs-of-paths-equal-in-a-binary-tree/
+
+class Solution {
+    public int minIncrements(int n, int[] cost) {
+        int ans = 0;
+        for(int i = n/2-1; i>=0; i--) {
+            int left = cost[2*i+1];
+            int right = cost[2*i+2];
+            ans += Math.abs(left - right);
+            cost[i] += Math.max(left, right);  
+        }
+        return ans;
+    }
+}
